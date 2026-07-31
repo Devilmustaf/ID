@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>معرض أعمالي البرمجية</title>
+    <title>معرض أعمال مصطفى نادر البرمجية</title>
     <!-- خط تجوال من Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     <!-- مكتبة Tailwind CSS -->
@@ -46,7 +46,7 @@
         }
 
         /* ---------------------------------- */
-        /* شاشة الترحيب - خلفية بيضاء ناصعة */
+        /* شاشة الترحيب - خلفية بيضاء */
         /* ---------------------------------- */
         #splash-screen {
             position: fixed;
@@ -54,7 +54,7 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background-color: #ffffff; /* خلفية بيضاء بالكامل */
+            background-color: #ffffff;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -68,12 +68,57 @@
             pointer-events: none;
         }
 
-        /* الفيديو يبدو طبيعياً تماماً بدون أي دمج ألوان */
+        .splash-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100vh;
+        }
+
         #splash-video {
             width: 65vw;
             height: 80vh;
             object-fit: contain;
             pointer-events: none;
+        }
+
+        /* ---------------------------------- */
+        /* النص المنبثق فوق الهاتف بأسلوب مصغر */
+        /* ---------------------------------- */
+        .phone-text-popup {
+            position: absolute;
+            top: 48%; /* خفض الموضع ليكون ملاصقاً لأعلى الهاتف ولا يغطي الوجه */
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(15, 23, 42, 0.92);
+            color: #38bdf8;
+            padding: 4px 10px; /* مقاس صغير وأنيق */
+            border-radius: 12px;
+            font-size: 0.75rem; /* حجم خط صغير ناعم */
+            font-weight: 600;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            pointer-events: none;
+            white-space: nowrap;
+            animation: miniPulse 2s infinite ease-in-out;
+            z-index: 10000;
+        }
+
+        @keyframes miniPulse {
+            0% {
+                transform: translate(-50%, -50%) scale(0.95);
+                box-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+            }
+            50% {
+                transform: translate(-50%, -53%) scale(1.02);
+                box-shadow: 0 0 15px rgba(56, 189, 248, 0.6);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(0.95);
+                box-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+            }
         }
 
         /* ---------------------------------- */
@@ -96,7 +141,6 @@
             margin: 0 auto;
         }
 
-        /* شريط علوي */
         .top-bar {
             display: flex;
             justify-content: space-between;
@@ -110,7 +154,6 @@
             color: var(--accent-color);
         }
 
-        /* الهيدر والنبذة الشخصية */
         header {
             text-align: center;
             margin-bottom: 60px;
@@ -143,14 +186,12 @@
             margin: 0 auto;
         }
 
-        /* شبكة المشاريع */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
             gap: 30px;
         }
 
-        /* كرت المشروع */
         .project-card {
             background-color: var(--card-bg);
             border-radius: var(--radius);
@@ -195,7 +236,6 @@
             flex-grow: 1;
         }
 
-        /* تقنيات المشروع */
         .tech-tags {
             display: flex;
             flex-wrap: wrap;
@@ -212,7 +252,6 @@
             font-weight: 500;
         }
 
-        /* أزرار المعاينة */
         .project-links {
             display: flex;
             gap: 12px;
@@ -255,7 +294,7 @@
         }
 
         /* ---------------------------------- */
-        /* CSS الخاص بـ Holo Toggle (reglobby) */
+        /* Holo Toggle */
         /* ---------------------------------- */
         .toggle-container {
             display: inline-block;
@@ -343,9 +382,14 @@
 </head>
 <body>
 
-    <!-- 1. شاشة الترحيب (خلفية بيضاء بالكامل) -->
+    <!-- 1. شاشة الترحيب بفيجوال الهاتف بالنص المصغر الممتاز -->
     <div id="splash-screen">
-        <div style="display: flex; justify-content: center; align-items: center; width: 100%; height: 100vh;">
+        <div class="splash-container">
+            <!-- النص المنبثق بمقاس مصغر يعلو الهاتف تماماً -->
+            <div class="phone-text-popup">
+                ⚡ جاري الدخول لموقع مصطفى نادر...
+            </div>
+
             <video 
               id="splash-video"
               autoplay 
@@ -363,7 +407,7 @@
 
         <!-- شريط علوي -->
         <div class="top-bar">
-            <div class="brand-logo">PORTFOLIO</div>
+            <div class="brand-logo">MUSTAFA NADER</div>
 
             <div class="toggle-container">
               <div class="toggle-wrap">
@@ -481,7 +525,7 @@
         </main>
 
         <footer>
-            <p>© 2026 جميع الحقوق محفوظة | صُمم بـ ❤️ بواسطة المطور</p>
+            <p>© 2026 جميع الحقوق محفوظة | صُمم بـ ❤️ بواسطة مصطفى نادر</p>
         </footer>
     </div>
 
@@ -491,7 +535,7 @@
         const mainContent = document.getElementById('main-content');
         const holoToggle = document.getElementById('holo-toggle');
 
-        // اختفاء الشاشة البيضاء والفيديو بعد 5 ثوانٍ ثم إظهار الموقع الداكن
+        // اختفاء شاشة الترحيب بعد 5 ثوانٍ
         window.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 splashScreen.classList.add('hidden-splash');
@@ -500,7 +544,7 @@
             }, 5000); // 5 ثواني
         });
 
-        // Toggle الوضع المضيء/الداكن للموقع
+        // Toggle الوضع المضيء/الداكن
         holoToggle.addEventListener('change', (e) => {
             if (e.target.checked) {
                 document.body.classList.add('light-mode');
