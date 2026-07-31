@@ -4,6 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>معرض أعمال مصطفى نادر البرمجية</title>
+    
+    <!-- إعدادات التثبيت كـ PWA للهواتف -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Mustafa Nader">
+    <meta name="theme-color" content="#0f172a">
+    
+    <!-- أيقونة التطبيق عند التثبيت على الشاشة الرئيسية (SVG Data-URI) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='128' fill='%230f172a'/><path d='M160 180L90 256L160 332' stroke='%2338bdf8' stroke-width='36' stroke-linecap='round' stroke-linejoin='round' fill='none'/><path d='M352 180L422 256L352 332' stroke='%2338bdf8' stroke-width='36' stroke-linecap='round' stroke-linejoin='round' fill='none'/><path d='M280 150L232 362' stroke='%23818cf8' stroke-width='36' stroke-linecap='round' fill='none'/></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='128' fill='%230f172a'/><path d='M160 180L90 256L160 332' stroke='%2338bdf8' stroke-width='36' stroke-linecap='round' stroke-linejoin='round' fill='none'/><path d='M352 180L422 256L352 332' stroke='%2338bdf8' stroke-width='36' stroke-linecap='round' stroke-linejoin='round' fill='none'/><path d='M280 150L232 362' stroke='%23818cf8' stroke-width='36' stroke-linecap='round' fill='none'/></svg>">
+
     <!-- خط تجوال من Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     <!-- مكتبة Tailwind CSS -->
@@ -43,6 +55,92 @@
             line-height: 1.6;
             overflow: hidden; /* لمنع التمرير أثناء ظهور واجهة الترحيب */
             transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* ---------------------------------- */
+        /* شريط التثبيت المنبثق للهواتف */
+        /* ---------------------------------- */
+        #pwa-install-banner {
+            position: fixed;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 480px;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 16px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(56, 189, 248, 0.2);
+            z-index: 10001;
+            transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #pwa-install-banner.show-banner {
+            top: 16px;
+        }
+
+        .pwa-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pwa-icon {
+            width: 40px;
+            height: 40px;
+            background: #0f172a;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--accent-color);
+        }
+
+        .pwa-text h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .pwa-text p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .pwa-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-install {
+            background: var(--accent-color);
+            color: #0f172a;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn-install:active {
+            transform: scale(0.95);
+        }
+
+        .btn-close-banner {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 4px;
         }
 
         /* ---------------------------------- */
@@ -382,6 +480,23 @@
 </head>
 <body>
 
+    <!-- شريط تثبيت التطبيق للهاتف -->
+    <div id="pwa-install-banner">
+        <div class="pwa-info">
+            <div class="pwa-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="m16 6-4 4-4-4"/><rect width="20" height="8" x="2" y="14" rx="2"/></svg>
+            </div>
+            <div class="pwa-text">
+                <h4>تثبيت الموقع كتطبيق</h4>
+                <p>تصفح أسرع وسلس على هاتفك</p>
+            </div>
+        </div>
+        <div class="pwa-actions">
+            <button id="btn-pwa-install" class="btn-install">تثبيت الآن</button>
+            <button id="btn-pwa-close" class="btn-close-banner">✕</button>
+        </div>
+    </div>
+
     <!-- 1. شاشة الترحيب بفيجوال الهاتف بالنص المصغر الممتاز -->
     <div id="splash-screen">
         <div class="splash-container">
@@ -534,6 +649,11 @@
         const splashScreen = document.getElementById('splash-screen');
         const mainContent = document.getElementById('main-content');
         const holoToggle = document.getElementById('holo-toggle');
+        const pwaBanner = document.getElementById('pwa-install-banner');
+        const btnPwaInstall = document.getElementById('btn-pwa-install');
+        const btnPwaClose = document.getElementById('btn-pwa-close');
+
+        let deferredPrompt;
 
         // اختفاء شاشة الترحيب بعد 5 ثوانٍ
         window.addEventListener('DOMContentLoaded', () => {
@@ -541,7 +661,39 @@
                 splashScreen.classList.add('hidden-splash');
                 mainContent.classList.add('visible-content');
                 document.body.style.overflow = 'auto'; // إعادة التمرير
+
+                // إظهار شريط التثبيت للهاتف بعد اختفاء شاشة الترحيب
+                if (deferredPrompt) {
+                    pwaBanner.classList.add('show-banner');
+                } else {
+                    // إظهار تجريبي في الأجهزة التي تدعم الإضافة المباشرة
+                    setTimeout(() => { pwaBanner.classList.add('show-banner'); }, 1000);
+                }
             }, 5000); // 5 ثواني
+        });
+
+        // التقاط حدث تثبيت التطبيق على الهواتف
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        // زر تنفيذ التثبيت
+        btnPwaInstall.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                deferredPrompt = null;
+                pwaBanner.classList.remove('show-banner');
+            } else {
+                alert('لتثبيت الموقع على هاتفك: اضغط على قائمة الخيارات في متصفحك ثم اختر "إضافة إلى الشاشة الرئيسية" (Add to Home Screen)');
+                pwaBanner.classList.remove('show-banner');
+            }
+        });
+
+        // إغلاق شريط التثبيت
+        btnPwaClose.addEventListener('click', () => {
+            pwaBanner.classList.remove('show-banner');
         });
 
         // Toggle الوضع المضيء/الداكن
